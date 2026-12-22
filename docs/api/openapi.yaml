@@ -1,0 +1,34 @@
+openapi: 3.1.0
+info:
+  title: Multi-Tenant Hospital Management System (HMS) API
+  version: 1.0.0
+  description: Core REST API contract for Auth, Hospitals, Users, and Appointments.
+
+servers:
+  - url: http://localhost:3000/api/v1
+
+paths:
+  /auth/login:
+    post:
+      summary: User Login (Returns JWT with hospital_id & role)
+      responses:
+        '200':
+          description: Login successful
+  /hospitals:
+    get:
+      summary: List all hospitals
+      responses:
+        '200':
+          description: List of hospitals
+  /users:
+    get:
+      summary: Get users for current hospital (RLS isolated)
+      responses:
+        '200':
+          description: Isolated list of users
+  /appointments:
+    get:
+      summary: Get appointments for current hospital (RLS isolated)
+      responses:
+        '200':
+          description: Isolated list of appointments
