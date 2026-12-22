@@ -1,0 +1,31 @@
+openapi: 3.1.0
+info:
+  title: Multi-Tenant Hospital Management API
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000/api/v1
+paths:
+  /auth/login:
+    post:
+      summary: User login
+      responses:
+        "200":
+          description: JWT returned
+  /hospitals:
+    get:
+      summary: List hospitals
+      responses:
+        "200":
+          description: Array of hospitals
+  /users:
+    get:
+      summary: List users
+      responses:
+        "200":
+          description: Array of users
+  /appointments:
+    get:
+      summary: List appointments
+      responses:
+        "200":
+          description: Array of appointments
