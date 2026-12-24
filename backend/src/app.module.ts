@@ -4,6 +4,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { DatabaseModule } from './database/database.module';
 import { AuthModule } from './auth/auth.module';
+import { UsersController } from './users/users.controller';
 import { TenantMiddleware } from './common/middleware/tenant.middleware';
 
 @Module({
@@ -12,7 +13,7 @@ import { TenantMiddleware } from './common/middleware/tenant.middleware';
     DatabaseModule,
     AuthModule,
   ],
-  controllers: [AppController],
+  controllers: [AppController, UsersController],
   providers: [AppService],
 })
 export class AppModule implements NestModule {
